@@ -1,0 +1,348 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #423a37;
+  --muted: #9b8e87;
+  --rose: #c97e7c;
+  --paper: #fffdf9;
+  --line: #eee7df;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 20px;
+  color: var(--ink);
+  background-color: #f7f1e9;
+  background-image: radial-gradient(#e9dfd3 0.7px, transparent 0.7px);
+  background-size: 16px 16px;
+  font-family: "DM Sans", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page {
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+
+.page-heading {
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+.eyebrow,
+.date-label {
+  color: var(--muted);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.page-heading h1 {
+  position: relative;
+  display: inline-block;
+  margin: 7px 0 5px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.6rem, 9vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+
+.page-heading h1 span:first-child {
+  color: var(--rose);
+}
+
+.heading-flower {
+  position: absolute;
+  top: 1px;
+  right: -28px;
+  color: #d6a68f;
+  font-family: sans-serif;
+  font-size: 1.05rem;
+}
+
+.page-heading p {
+  margin: 0;
+  color: #8e817b;
+  font-size: 0.91rem;
+}
+
+.notepad {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 42px 22px;
+  border: 1px solid rgba(222, 211, 199, 0.8);
+  border-radius: 5px 5px 11px 5px;
+  background-color: var(--paper);
+  background-image: linear-gradient(transparent 35px, var(--line) 36px);
+  background-size: 100% 36px;
+  box-shadow: 0 18px 45px rgba(95, 71, 54, 0.11), 0 3px 7px rgba(95, 71, 54, 0.05);
+}
+
+.notepad::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  width: 1px;
+  background: #f0d8d3;
+  content: "";
+}
+
+.notepad-top {
+  display: flex;
+  min-height: 67px;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.notepad-top h2 {
+  margin: 4px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.date-label {
+  font-size: 0.61rem;
+  letter-spacing: 0.12em;
+}
+
+.paperclip {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  margin: 2px 5px 0 0;
+  place-items: center;
+  border: 1px solid #eadbd0;
+  border-radius: 50%;
+  color: var(--rose);
+  font-size: 0.85rem;
+  transform: rotate(12deg);
+}
+
+.add-form {
+  display: flex;
+  height: 53px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.add-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+.add-form input::placeholder {
+  color: #b5aaa3;
+}
+
+.add-form button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: var(--rose);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.add-form button:hover {
+  background: #b96e6c;
+  transform: scale(1.07);
+}
+
+.add-form button span {
+  margin-top: -2px;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  min-height: 49px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(238, 231, 223, 0.76);
+  animation: appear 180ms ease-out;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.task-toggle {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  padding: 0;
+  place-items: center;
+  border: 1.5px solid #d7c8bd;
+  border-radius: 50%;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+}
+
+.task-toggle[aria-pressed="true"] {
+  border-color: #9ca88d;
+  background: #9ca88d;
+}
+
+.task-toggle[aria-pressed="true"]::after {
+  content: "✓";
+  font-size: 0.72rem;
+}
+
+.task-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+  color: #574e49;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.task-item.is-complete .task-text {
+  color: #aaa09a;
+  text-decoration: line-through;
+  text-decoration-color: #c5b9b1;
+}
+
+.delete-button {
+  padding: 6px 2px 6px 8px;
+  border: 0;
+  color: #b5a8a0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0;
+  transition: color 150ms ease, opacity 150ms ease;
+}
+
+.task-item:hover .delete-button,
+.delete-button:focus-visible {
+  color: var(--rose);
+  opacity: 1;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 105px;
+  align-content: center;
+  justify-items: center;
+  color: #a69a92;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 5px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.empty-sparkle {
+  color: #d8a39a;
+  font-size: 1.35rem;
+}
+
+.notepad-footer {
+  display: flex;
+  min-height: 43px;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.clear-button {
+  padding: 5px 0 0 8px;
+  border: 0;
+  color: #a48f84;
+  background: transparent;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.clear-button:hover {
+  color: var(--rose);
+}
+
+.bottom-note {
+  margin: 23px 0 0;
+  color: #a49489;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.bottom-note span {
+  color: var(--rose);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 34px 16px;
+  }
+
+  .page-heading {
+    margin-bottom: 23px;
+  }
+
+  .notepad {
+    padding: 29px 28px 19px;
+  }
+
+  .notepad::before {
+    left: 15px;
+  }
+
+  .delete-button {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

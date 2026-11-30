@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f1e9" />
+    <title>Little List — To-do Notepad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-heading">
+        <span class="eyebrow">A little space for your plans</span>
+        <h1>Little <span>List</span><span class="heading-flower" aria-hidden="true">✿</span></h1>
+        <p>One thing at a time. You’ve got this.</p>
+      </header>
+
+      <section class="notepad" aria-labelledby="list-title">
+        <div class="notepad-top">
+          <div>
+            <span class="date-label" id="today"></span>
+            <h2 id="list-title">Today’s notes</h2>
+          </div>
+          <span class="paperclip" aria-hidden="true">✦</span>
+        </div>
+
+        <form class="add-form" id="task-form">
+          <label class="sr-only" for="task-input">Add a task</label>
+          <input id="task-input" type="text" maxlength="120" placeholder="What would you like to do?" autocomplete="off" />
+          <button type="submit" aria-label="Add task"><span aria-hidden="true">+</span></button>
+        </form>
+
+        <ul class="task-list" id="task-list" aria-live="polite"></ul>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-sparkle" aria-hidden="true">✧</span>
+          <p>Your list is a little blank.<br />Add a small thing to get started.</p>
+        </div>
+
+        <footer class="notepad-footer">
+          <span id="task-count">0 things to do</span>
+          <button class="clear-button" id="clear-completed" type="button">Clear completed</button>
+        </footer>
+      </section>
+
+      <p class="bottom-note">made for your lovely little plans <span aria-hidden="true">♡</span></p>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

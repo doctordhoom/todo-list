@@ -1,95 +1,61 @@
-const form = document.getElementById("task-form");
-const input = document.getElementById("task-input");
-const taskList = document.getElementById("task-list");
-const emptyState = document.getElementById("empty-state");
-const taskCount = document.getElementById("task-count");
-const clearCompletedButton = document.getElementById("clear-completed");
-const todayLabel = document.getElementById("today");
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let filter = "all";
 
-let tasks = [];
+function addTask() {
+  let input = document.getElementById("taskInput");
 
-try {
-  const savedTasks = JSON.parse(localStorage.getItem("little-list-tasks") || "[]");
-  if (Array.isArray(savedTasks)) tasks = savedTasks;
-} catch {
-  tasks = [];
+  if (input.value.trim() == "") return;
+
+  tasks.push({ text: input.value, done: false });
+  input.value = "";
+
+  showTasks();
 }
 
-todayLabel.textContent = new Intl.DateTimeFormat(undefined, {
-  weekday: "long",
-  month: "long",
-  day: "numeric"
-}).format(new Date());
-
-function saveTasks() {
-  try {
-    localStorage.setItem("little-list-tasks", JSON.stringify(tasks));
-  } catch {
-    // The list remains usable if browser storage is unavailable.
-  }
+function toggleTask(i) {
+  tasks[i].done = !tasks[i].done;
+  showTasks();
 }
 
-function renderTasks() {
-  taskList.replaceChildren();
+function deleteTask(i) {
+  tasks.splice(i, 1);
+  showTasks();
+}
 
-  tasks.forEach((task, index) => {
-    const item = document.createElement("li");
-    item.className = `task-item${task.completed ? " is-complete" : ""}`;
+function setFilter(type, tab) {
+  filter = type;
 
-    const toggle = document.createElement("button");
-    toggle.className = "task-toggle";
-    toggle.type = "button";
-    toggle.setAttribute("aria-label", task.completed ? `Mark ${task.text} incomplete` : `Complete ${task.text}`);
-    toggle.setAttribute("aria-pressed", String(task.completed));
-    toggle.addEventListener("click", () => {
-      tasks[index].completed = !tasks[index].completed;
-      saveTasks();
-      renderTasks();
-    });
+  document.querySelector(".active").classList.remove("active");
+  tab.classList.add("active");
 
-    const text = document.createElement("span");
-    text.className = "task-text";
-    text.textContent = task.text;
+  showTasks();
+}
 
-    const remove = document.createElement("button");
-    remove.className = "delete-button";
-    remove.type = "button";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", `Delete ${task.text}`);
-    remove.addEventListener("click", () => {
-      tasks.splice(index, 1);
-      saveTasks();
-      renderTasks();
-    });
+function showTasks() {
+  let list = document.getElementById("taskList");
+  list.innerHTML = "";
 
-    item.append(toggle, text, remove);
-    taskList.append(item);
+  tasks.forEach(function (task, i) {
+    if (filter == "pending" && task.done) return;
+    if (filter == "done" && !task.done) return;
+
+    let safeText = task.text.replace(/</g, "&lt;");
+
+    list.innerHTML += `
+      <div class="task ${task.done ? "done" : ""}">
+        <span onclick="toggleTask(${i})">${safeText}</span>
+        <button onclick="deleteTask(${i})">✕</button>
+      </div>`;
   });
 
-  const remaining = tasks.filter((task) => !task.completed).length;
-  emptyState.hidden = tasks.length > 0;
-  taskCount.textContent = `${remaining} ${remaining === 1 ? "thing" : "things"} to do`;
-}
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const text = input.value.trim();
-  if (!text) {
-    input.focus();
-    return;
+  if (list.innerHTML == "") {
+    list.innerHTML = "<p>nothing here yet 🌸</p>";
   }
 
-  tasks.push({ text, completed: false });
-  saveTasks();
-  renderTasks();
-  input.value = "";
-  input.focus();
-});
+  let left = tasks.filter(function (t) { return !t.done; }).length;
+  document.getElementById("count").innerText = left + " tasks left";
 
-clearCompletedButton.addEventListener("click", () => {
-  tasks = tasks.filter((task) => !task.completed);
-  saveTasks();
-  renderTasks();
-});
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
 
-renderTasks();
+showTasks();
